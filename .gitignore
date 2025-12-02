@@ -1,0 +1,5 @@
+test/
+pipeline/__pycache__
+*.h5
+static/
+.venv/

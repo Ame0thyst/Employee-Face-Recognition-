@@ -1,0 +1,61 @@
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Tambah Pegawai Baru</title>
+    <script>
+        function wait() {
+            document.getElementById('wait').style.display = 'block'
+        }
+    </script>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <span class="navbar-brand">Tambah Pegawai Baru</span>
+        </div>
+    </nav>
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Isi Data dan Unggah Foto</h5>
+                        <p class="text-muted">Unggah 7 foto dengan pose berbeda. Pastikan wajah di tengah dan pencahayaan cukup.</p>
+                        <form method="post" action="{{ url_for('tasks') }}" onsubmit="wait()" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="nama" class="form-label">Nama</label>
+                                <input type="text" class="form-control" id="nama" name="nama" placeholder="Nama" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="divisi" class="form-label">Divisi</label>
+                                <input type="text" class="form-control" id="divisi" name="divisi" placeholder="Divisi" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="jabatan" class="form-label">Jabatan</label>
+                                <input type="text" class="form-control" id="jabatan" name="jabatan" placeholder="Jabatan" required>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-6"><input type="file" class="form-control" name="file" accept="image/*" required></div>
+                                <div class="col-6"><input type="file" class="form-control" name="file" accept="image/*" required></div>
+                                <div class="col-6"><input type="file" class="form-control" name="file" accept="image/*" required></div>
+                                <div class="col-6"><input type="file" class="form-control" name="file" accept="image/*" required></div>
+                                <div class="col-6"><input type="file" class="form-control" name="file" accept="image/*" required></div>
+                                <div class="col-6"><input type="file" class="form-control" name="file" accept="image/*" required></div>
+                                <div class="col-12"><input type="file" class="form-control" name="file" accept="image/*" required></div>
+                            </div>
+                            <div class="d-flex gap-2 mt-3">
+                                <button type="submit" class="btn btn-outline-secondary" name="halaman-presensi" value="Halaman Presensi">Halaman Presensi</button>
+                                <button type="submit" class="btn btn-primary" name="submit_pegawai_baru" value="Submit Pegawai Baru">Submit Pegawai Baru</button>
+                            </div>
+                        </form>
+                        <div id="wait" class="alert alert-info mt-3" style="display: none;">Train data baru sedang diproses, mohon tunggu...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
